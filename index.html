@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sanjpurev – Pharmacist and R&amp;D management student</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF0EA; --surface:#F7F9F4; --ink:#14263F; --muted:#4A5B70; --line:#C6CFC3; --accent:#C98A12; --moss:#4E6B4A;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0F1B2B;--surface:#152538;--ink:#E8EDF2;--muted:#9FB0C3;--line:#2A3B52;--accent:#E3A72F;--moss:#8FB58A;}
+}
+:root[data-theme="dark"]{--bg:#0F1B2B;--surface:#152538;--ink:#E8EDF2;--muted:#9FB0C3;--line:#2A3B52;--accent:#E3A72F;--moss:#8FB58A;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.7 var(--body);-webkit-font-smoothing:antialiased}
+main{max-width:1040px;margin:0 auto;padding:0 1.5rem 4rem}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;padding:5rem 0 4rem;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(3.2rem,9vw,6.4rem);font-weight:700;letter-spacing:-.035em}
+.hero .lead{font-size:1.3rem;line-height:1.55;max-width:30ch;margin:1.5rem 0 1.25rem}
+.hero .now{font-family:var(--display);font-weight:500;color:var(--muted);margin:0;line-height:1.5}
+.spiral{width:100%;height:auto;overflow:visible}
+.spiral path{fill:none;stroke:var(--moss);stroke-width:2;stroke-linecap:round}
+.spiral circle{fill:var(--accent)}
+.spiral text{font:500 13px var(--display);fill:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  .spiral path{stroke-dasharray:1500;stroke-dashoffset:1500;animation:draw 2.6s ease-out .2s forwards}
+  .spiral .mk{opacity:0;animation:show .6s ease-out 2.4s forwards}
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes show{to{opacity:1}}
+
+section{display:grid;grid-template-columns:220px 1fr;gap:2rem;padding:3.5rem 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+section>h2{font-size:1.5rem;font-weight:700;letter-spacing:-.01em}
+.body{max-width:66ch}
+.body p{margin:0 0 1.1rem}
+.body p:last-child{margin-bottom:0}
+.muted{color:var(--muted)}
+
+.timeline{list-style:none;margin:0;padding:0 0 0 1.75rem;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding-bottom:1.9rem}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:calc(-1.75rem - 7px);top:.55rem;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.timeline h3{font-size:1.15rem;font-weight:700}
+.timeline .len{font-family:var(--display);font-size:.95rem;color:var(--muted);margin:.15rem 0 .4rem}
+.timeline p{margin:0}
+
+.pull{font-family:var(--display);font-weight:500;font-size:1.6rem;line-height:1.3;letter-spacing:-.01em;margin:1.5rem 0 0;padding-left:1.25rem;border-left:4px solid var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0 0 1.25rem;padding:0}
+.chips li{font-family:var(--display);font-weight:500;font-size:.95rem;padding:.3rem .8rem;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.plain{margin:0;padding-left:1.2rem}
+.plain li{margin-bottom:.7rem}
+.plain li::marker{color:var(--accent)}
+footer{max-width:1040px;margin:0 auto;padding:0 1.5rem 3rem;color:var(--muted);font-family:var(--display);font-size:.95rem}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding:3rem 0}
+  .spiral{max-width:340px;margin:0 auto}
+  section{grid-template-columns:1fr;gap:1.1rem;padding:2.5rem 0}
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>
+      <h1>Sanjpurev</h1>
+      <p class="lead">I trained as a pharmacist, spent years in postmarketing product management, and now study how medicines are discovered and developed.</p>
+      <p class="now">MSc Pharmaceutical R&amp;D Management<br>University of Debrecen, since September 2026</p>
+    </div>
+    <svg class="spiral" viewBox="60 80 280 250" role="img" aria-label="A spiral growing outward, marked 2016, 2022, 2026 and 2027">
+      <path id="sp" d="M200 200 A10 10 0 0 1 220 200 A20 20 0 0 1 180 200 A30 30 0 0 1 240 200 A40 40 0 0 1 160 200 A50 50 0 0 1 260 200 A60 60 0 0 1 140 200 A70 70 0 0 1 280 200 A80 80 0 0 1 120 200 A90 90 0 0 1 300 200 A100 100 0 0 1 100 200"/>
+      <g id="mk"></g>
+    </svg>
+  </header>
+
+  <section>
+    <h2>Background</h2>
+    <div class="body">
+      <p>I grew up in a nomadic herding family in the Mongolian countryside and was the first in my family to earn a university degree. From early on I lived away from home to attend school, and I learned to be self-reliant and adaptable.</p>
+      <p>My mother, who loved books and always made room for them, shaped my belief in learning and success. That belief grew with the support of my great aunt, and I thrived: I won the territory biology olympiad and placed first in the chemistry university entrance exam. That took me to the Mongolian National University of Medical Sciences, where I graduated as a pharmacist in 2022.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <ol class="timeline">
+      <li>
+        <h3>Summers in the countryside</h3>
+        <div class="len">Since childhood</div>
+        <p>Every summer holiday I went to the countryside to help my parents and grandparents: herding sheep and cows, helping my mother and grandmother milk the cows and process the daily dairy products, and sharing the daily chores. It taught me accountability. In a herding household, every task decides whether the family and the animals are provided for tomorrow, so every action carries real responsibility.</p>
+      </li>
+      <li>
+        <h3>Volunteering</h3>
+        <div class="len">Undergraduate years</div>
+        <p>Sharing what I have is a value I learned from my family, who practice it every day. After becoming a university student, I volunteered with ADRF Mongolia, an NGO for children’s education, tutoring high school students in chemistry and biology and contributing to eight community projects. Education was the guiding light of my own life, and I wanted to help the younger generation find theirs. I also led a student research unit at university, where I organized journal clubs and carried out collaborative research with hospitals and my professors.</p>
+      </li>
+      <li>
+        <h3>Early work</h3>
+        <div class="len">After graduation</div>
+        <p>I did a drug utilization study at the National Center for Maternal and Child Health as my thesis. After graduation I spent a short time in hospital pharmacy, where I also volunteered to teach English. I completed a one-month assistantship and observership at the plant biotechnology lab of the Mongolian Academy of Sciences. Alongside this, I passed the national translator exam and became a certified English-Mongolian and Mongolian-English translator. Because translation fees are high, I voluntarily translated visa and study-abroad documents for students so that they could pursue opportunities abroad. I also went to the USA and China for exchange programs as a student and recent graduate.</p>
+      </li>
+      <li>
+        <h3>Medical Representative</h3>
+        <div class="len">4 months</div>
+        <p>At a German pharma company’s Mongolian office, I promoted allergy, respiratory, gastro, cardio, diabetes, thyroid, prostate and pain products to healthcare professionals.</p>
+      </li>
+      <li>
+        <h3>Junior Product Manager</h3>
+        <div class="len">3 years</div>
+        <p>I managed 8 brands and 16 SKUs, mostly OTC. I prepared training and promotional materials, wrote business plans for new product registrations, organized launches and conferences inviting KOLs from around the world and nationwide, analyzed sales and IQVIA data, and reported to the country and regional managers.</p>
+      </li>
+      <li>
+        <h3>Product Manager</h3>
+        <div class="len">6 months</div>
+        <p>I continued with my portfolio from the Junior Product Manager role. Additionally, I led the launch of 3 brands and 8 SKUs.</p>
+      </li>
+    </ol>
+    <p class="muted" style="grid-column:2;margin:0">This work took me to Germany, Vietnam, Spain, Lithuania and Japan, where sharing best practices, exchanging opinions and discussing ideas with colleagues widened my perspective and pushed my thinking horizons.</p>
+  </section>
+
+  <section>
+    <h2>Why R&amp;D</h2>
+    <div class="body">
+      <p>Marketing gave me years of hard-won experience, and it also showed me what I want to learn next. I wanted to reconnect with my own goals, and the gap I saw between pharma companies and the people who need medicines motivated me to find a different way to contribute. I decided to study again, this time on the research and development side.</p>
+      <p>My interest comes from seeing how much decisions depend on good initial data. At a plant biotechnology lab I saw how daily, accurate measurements are the foundation for every later decision. I also saw how many business decisions in pharma rely on data gathered in the field. I want to build on my pharmacy degree and commercial experience while moving toward data generation and development. I also dream of discovering a medicine that saves lives, as artemisinin did.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Studying now</h2>
+    <div class="body">
+      <ul class="chips">
+        <li>Industrial manufacturing</li><li>Drug development theory</li><li>GxP and quality management</li><li>Pharmacology and toxicology</li><li>Pharmacovigilance</li><li>Pharma management and marketing</li><li>Biostatistics</li><li>Health law</li><li>Bioethics</li><li>Professional English</li>
+      </ul>
+      <p>I have passed the Hungarian A1 exam, and I am also learning Chinese (HSK3).</p>
+      <p>Studying here has shown me that R&amp;D is many disciplines under one name. As one professor put it:</p>
+      <p class="pull">“Small r, big D.”</p>
+      <p style="margin-top:1.5rem">The weight of past drug disasters like thalidomide reminds me how serious this work is.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Professional development</h2>
+    <div class="body">
+      <ul class="plain">
+        <li>Member of ISPE and PDA, and a junior member of EAACI.</li>
+        <li>I plan to make the most of EU conferences while student fees are low, ideally arriving with a poster or publication instead of just a name tag.</li>
+        <li>I reached out to join a research project and have been offered one at the university’s small-scale manufacturing site, which could shape my student research and thesis work and build my hands-on manufacturing experience.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>How I work</h2>
+    <div class="body">
+      <p>I enjoy thinking, writing, public speaking and problem-solving. I also hold myself to high standards, and I am learning to balance that with self-compassion. I do my best work in calm environments, in deep thought. However, whenever I have something worth sharing or helpful to others, I never hesitate to share it. I enjoy listening to other people’s opinions, sharing mine, and having discussions that push the edges of current thinking. I have always been drawn to discovery.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Looking ahead</h2>
+    <div class="body">
+      <ul class="plain">
+        <li><strong>Direction.</strong> I am still exploring which role fits me best. I plan to study job descriptions closely and learn from each step, so that I move forward with purpose.</li>
+        <li><strong>PhD.</strong> I am determined to pursue one, because thinking deeply and generating new knowledge come from advanced study. I am now defining my topic by exploring where unmet needs in science meet my own pursuit.</li>
+        <li><strong>Where.</strong> I want a life where I can expand my thinking horizons and make the most of learning and culture before eventually returning to my home, Mongolia, with rich experiences gathered.</li>
+        <li><strong>Work.</strong> I am looking for work that combines creativity, financial stability and helping others.</li>
+        <li><strong>2027.</strong> I see it as the start of a new cycle in my life. I want to use it to connect and communicate with people in my field, and build the knowledge and expertise to contribute where I can.</li>
+      </ul>
+    </div>
+  </section>
+  <section>
+    <h2>Connect</h2>
+    <div class="body">
+      <p>If you would like to talk about pharmaceutical development, product management or research, you are welcome to connect with me on LinkedIn: <a href="https://www.linkedin.com/in/sanjpurev" rel="noopener">linkedin.com/in/sanjpurev</a>, or write to me at <a href="mailto:sanjpurev8711@gmail.com">sanjpurev8711@gmail.com</a>.</p>
+    </div>
+  </section>
+</main>
+<footer>Sanjpurev, Debrecen</footer>
+<script>
+(function(){
+  try{
+    var p=document.getElementById('sp'),g=document.getElementById('mk');
+    var L=p.getTotalLength(),ns='http://www.w3.org/2000/svg';
+    [[.36,'2016'],[.6,'2022'],[.8,'2026'],[1,'2027']].forEach(function(m){
+      var pt=p.getPointAtLength(L*m[0]),grp=document.createElementNS(ns,'g');
+      grp.setAttribute('class','mk');
+      var c=document.createElementNS(ns,'circle');
+      c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('r',5);
+      var t=document.createElementNS(ns,'text');
+      var right=pt.x>=200;
+      t.setAttribute('x',pt.x+(right?10:-10));t.setAttribute('y',pt.y+4);
+      t.setAttribute('text-anchor',right?'start':'end');
+      t.textContent=m[1];
+      grp.appendChild(c);grp.appendChild(t);g.appendChild(grp);
+    });
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
